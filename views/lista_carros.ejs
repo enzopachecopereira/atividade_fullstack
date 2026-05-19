@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Carros Disponíveis</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Carros Disponíveis</h1>
+
+        <p>
+            <a href="/cadastro_usuario.html">Cadastrar usuário</a> |
+            <a href="/login_usuario.html">Login</a> |
+            <a href="/gerencia_carros">Gerenciar carros</a> |
+            <a href="/projects.html">← Projetos</a>
+        </p>
+
+        <table>
+            <tr>
+                <th>Marca</th>
+                <th>Modelo</th>
+                <th>Ano</th>
+                <th>Disponibilidade</th>
+                <th>Ação</th>
+            </tr>
+
+            <% for (var i = 0; i < carros.length; i++) { %>
+            <tr>
+                <td><%= carros[i].marca %></td>
+                <td><%= carros[i].modelo %></td>
+                <td><%= carros[i].ano %></td>
+                <td>
+                    <% if (carros[i].qtde_disponivel <= 0) { %>
+                        <span class="badge-esgotado">Esgotado</span>
+                    <% } else { %>
+                        <%= carros[i].qtde_disponivel %> unidade(s)
+                    <% } %>
+                </td>
+                <td>
+                    <% if (carros[i].qtde_disponivel > 0) { %>
+                        <form action="/vender_carro" method="post" style="display:inline;">
+                            <input type="hidden" name="id" value="<%= carros[i]._id %>">
+                            <button class="btn-aviso">Comprar</button>
+                        </form>
+                    <% } else { %>
+                        <span class="badge-esgotado">Esgotado</span>
+                    <% } %>
+                </td>
+            </tr>
+            <% } %>
+        </table>
+
+        <% if (carros.length === 0) { %>
+            <p style="text-align:center;">Nenhum carro cadastrado ainda.</p>
+        <% } %>
+    </div>
+</body>
+</html>
